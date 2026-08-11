@@ -283,3 +283,73 @@ Canonical AST (Language Neutral)
             ├── ReScript
             └── Python
 ```
+
+# New Firebolt Stack
+
+## Firebolt Web Stack
+
+The Firebolt Web stack consists of two primary components:
+
+- **Firebolt.js**, a platform-injected JavaScript library running within the application's main execution frame.
+- **WpeFireboltExtension**, a privileged browser extension responsible for transport management and secure communication with platform services.
+
+The extension injects `Firebolt.js` into the Main Frame and provides the underlying transport implementation used to communicate with Middleware Services.
+
+<img width="513" height="481" alt="image" src="https://github.com/user-attachments/assets/9c3c9abf-9ff5-4f43-ac6f-2d362267db70" />
+
+### Injected Firebolt Script (Firebolt.js)
+
+`Firebolt.js` is a platform-injected JavaScript library that is loaded into the application's main execution frame at runtime. Rather than requiring applications to bundle and manage a Firebolt SDK dependency, the browser runtime makes Firebolt functionality available through a platform-provided interface.
+
+#### Responsibilities
+
+##### Client Management
+
+Provides a factory for creating, initializing, and managing Firebolt client instances within the application context.
+
+##### Protocol Abstraction
+
+Abstracts the underlying JSON-RPC communication protocol, shielding applications from transport and message format details.
+
+##### API Surface Exposure
+
+Exposes JavaScript bindings that support both Promise-based and callback-based interaction patterns, consistent with modern web development practices.
+
+##### Standards and Schema Compliance
+
+Defines and enforces the RDK 8-compliant Firebolt API surface, including structured methods, typed parameters, and schema-driven responses.
+
+##### Transport Abstraction
+
+Provides a generic interface for interacting with the underlying transport layer while allowing the platform to evolve transport implementations independently of application code.
+
+#### Benefits
+
+- Eliminates application dependency on bundled Firebolt SDKs.
+- Provides a stable and platform-managed API surface.
+- Hides protocol and transport implementation details from applications.
+- Enables independent platform upgrades without requiring application changes.
+- Aligns Firebolt consumption with established browser API patterns.
+
+
+### WPE Firebolt Extension
+
+The WPE Firebolt Extension is a privileged platform component responsible for injecting `Firebolt.js` into the Main Frame and brokering secure communication between web applications and the Firebolt Gateway.
+
+#### Responsibilities
+
+##### Secure Gateway Connectivity
+
+Establishes and maintains authenticated communication with the Firebolt Gateway using credentials and mechanisms scoped exclusively to the extension environment.
+
+##### Script Lifecycle Management
+
+Injects `Firebolt.js` into the application's Main Frame during initialization and performs cleanup when the frame is navigated, reloaded, or destroyed.
+
+##### Transport Management
+
+Owns the transport implementation used to communicate with Middleware Services and manages connection lifecycle, resiliency, and reconnection behavior.
+
+##### API Mediation
+
+Acts as the bridge between application-facing Firebolt APIs and privileged platform services while maintaining isolation between application code and platform internals.
