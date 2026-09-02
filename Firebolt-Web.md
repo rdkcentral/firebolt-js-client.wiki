@@ -295,11 +295,18 @@ The Firebolt Web stack consists of two primary components:
 
 The extension injects `Firebolt.js` into the Main Frame and provides the underlying transport implementation used to communicate with Middleware Services.
 
-<img width="513" height="481" alt="image" src="https://github.com/user-attachments/assets/9c3c9abf-9ff5-4f43-ac6f-2d362267db70" />
+<img width="513" height="482" alt="image" src="https://github.com/user-attachments/assets/6bfd017c-ae3f-48aa-bbf1-be15f8189479" />
 
-### Injected Firebolt Script (Firebolt.js)
 
-`Firebolt.js` is a platform-injected JavaScript library that is loaded into the application's main execution frame at runtime. Rather than requiring applications to bundle and manage a Firebolt SDK dependency, the browser runtime makes Firebolt functionality available through a platform-provided interface.
+### Injected Firebolt Script (Firebolt-bridge.js + Firebolt-builder.js)
+
+`Firebolt-bridge.js` and `Firebolt-builder.js`  are platform-injected JavaScript libraries that are loaded into the application's main execution frame at runtime. Rather than requiring applications to bundle and manage a Firebolt SDK dependency, the browser runtime makes Firebolt functionality available through a platform-provided interface.
+
+#### Firebolt-bridge.js
+Contains basic bridge service which provides a minimalistic interface to setup Firebolt asynchronously. Given Firebolt Web will be enabled by default bridge allows the extension to be more light weight and avoid initialization for intermediate pages like splash screens.
+
+#### Firebolt-builder.js
+Contains all the Firebolt API interfaces, Protocol or Transport handling.
 
 #### Responsibilities
 
@@ -334,7 +341,7 @@ Provides a generic interface for interacting with the underlying transport layer
 
 ### WPE Firebolt Extension
 
-The WPE Firebolt Extension is a privileged platform component responsible for injecting `Firebolt.js` into the Main Frame and brokering secure communication between web applications and the Firebolt Gateway.
+The WPE Firebolt Extension is a privileged platform component responsible for injecting `Firebolt-bridge.js` into the Main Frame and brokering secure communication between web applications and the Firebolt Gateway. For best optimization `Firebolt-builder.js` is evaluated asynchronously for apps which request Firebolt.
 
 #### Responsibilities
 
