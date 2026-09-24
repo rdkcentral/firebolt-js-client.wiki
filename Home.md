@@ -1,4 +1,5 @@
 # Main Links
 
-[Direction of Travel](/direction-of-travel)
-[Firebolt Web] (/firebolt-web)
+[Direction of Travel](#/direction-of-travel)
+
+[Firebolt Web](#/firebolt-web)
