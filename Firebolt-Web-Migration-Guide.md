@@ -10,7 +10,7 @@ Firebolt Web provides a modern, type-safe approach to accessing Firebolt APIs th
 
 | Aspect | Traditional Firebolt JS | Firebolt Web |
 |--------|------------------------|--------------|
-| **Package** | `@firebolt-js/firebolt-js` | `@firebolt-js/types` |
+| **Package** | `@firebolt-js/firebolt-js` | `@rdkcentral/firebolt-js-types` |
 | **Installation** | Runtime dependency | Dev dependency (types only) |
 | **Type Safety** | Limited | Full TypeScript support |
 | **API Access** | Direct module imports | FireboltServiceManager global pattern |
@@ -34,8 +34,9 @@ If you have other Firebolt-related packages, review them for compatibility with 
 Install the new TypeScript definitions package as a dev dependency:
 
 ```bash
-npm install --save-dev @firebolt-js/types
+npm install --save-dev @rdkcentral/firebolt-js-types
 ```
+Setup ~/.npmrc with your PAT token for downloading and installing the Github based npm repositories.
 
 **Why dev dependency?** The types are only needed during development for type checking and IDE support. The runtime implementation is provided by the WPE WebKit extension.
 
@@ -48,7 +49,7 @@ Ensure your `tsconfig.json` includes proper type resolution:
 ```json
 {
   "compilerOptions": {
-    "types": ["@firebolt-js/types"],
+    "types": ["@rdkcentral/firebolt-js-types"],
     "moduleResolution": "node",
     "esModuleInterop": true
   }
@@ -62,7 +63,7 @@ Create or update your `jsconfig.json` to enable IntelliSense and type checking:
 ```json
 {
   "compilerOptions": {
-    "types": ["@firebolt-js/types"],
+    "types": ["@rdkcentral/firebolt-js-types"],
     "moduleResolution": "node",
     "esModuleInterop": true,
     "checkJs": true
@@ -79,7 +80,7 @@ For enhanced IntelliSense in JavaScript files, use JSDoc type annotations to tel
 
 ```javascript
 // Enable IntelliSense for the Firebolt client
-/** @type {import("@firebolt-js/types").FireboltClient} */
+/** @type {import("@rdkcentral/firebolt-js-types").FireboltClient} */
 const firebolt = await FireboltServiceManager.get();
 
 // Use with full IntelliSense support
@@ -87,7 +88,7 @@ const deviceClass = await firebolt.Device.deviceClass();
 const country = await firebolt.Localization.country();
 
 // Event subscriptions with type annotations
-/** @type {import("@firebolt-js/types").Firebolt.LocalizationModule} */
+/** @type {import("@rdkcentral/firebolt-js-types").Firebolt.LocalizationModule} */
 const localization = firebolt.Localization;
 
 var unsubscribe = localization.onCountryChanged((event, cancelled) => {
@@ -125,7 +126,7 @@ import { Device, Localization } from '@firebolt-js/firebolt-js';
 
 ### Step 5: Update Package Registry (if using GitHub Packages)
 
-The `@firebolt-js/types` package is published to GitHub Packages. If you haven't already, configure npm to use GitHub Packages:
+The `@rdkcentral/firebolt-js-types` package is published to GitHub Packages. If you haven't already, configure npm to use GitHub Packages:
 
 ```bash
 npm config set registry https://npm.pkg.github.com
@@ -133,7 +134,7 @@ npm config set registry https://npm.pkg.github.com
 
 Or add to your `.npmrc`:
 ```
-@firebolt-js:registry=https://npm.pkg.github.com
+@rdkcentral:registry=https://npm.pkg.github.com
 ```
 
 ## Platform Classification
@@ -299,7 +300,7 @@ const firebolt = await FireboltServiceManager.get();
 ## Migration Checklist
 
 - [ ] Remove `@firebolt-js/firebolt-js` dependency
-- [ ] Install `@firebolt-js/types` as dev dependency
+- [ ] Install `@rdkcentral/firebolt-jstypes` as dev dependency
 - [ ] Configure npm registry for GitHub Packages (if needed)
 - [ ] Update TypeScript/JavaScript configuration
 - [ ] Remove factory/builder pattern imports
@@ -357,7 +358,7 @@ const firebolt = await FireboltServiceManager.get();
 ### Type Errors After Migration
 
 If you encounter type errors:
-1. Ensure `@firebolt-js/types` is properly installed
+1. Ensure `@rdkcentral/firebolt-js-types` is properly installed
 2. Check your `tsconfig.json` configuration
 3. Verify you're using the FireboltServiceManager pattern correctly
 4. Review platform availability for specific APIs
@@ -389,7 +390,7 @@ If you have trouble installing the package:
 
 ## IDE Features
 
-The `@firebolt-js/types` package provides enhanced IDE support for both TypeScript and JavaScript projects:
+The `@rdkcentral/firebolt-js-types` package provides enhanced IDE support for both TypeScript and JavaScript projects:
 
 ### IntelliSense
 - Auto-complete for module names, methods, and parameters
@@ -419,7 +420,7 @@ The `@firebolt-js/types` package provides enhanced IDE support for both TypeScri
 ## Resources
 
 - [Firebolt API Documentation](https://rdkcentral.github.io/firebolt/apis/latest/core/)
-- [TypeScript Definitions Package](https://www.npmjs.com/package/@firebolt-js/types)
+- [TypeScript Definitions Package](https://github.com/orgs/rdkcentral/packages/npm/package/firebolt-js-types)
 - [GitHub Packages Registry](https://github.com/orgs/rdkcentral/packages)
 - [Reference Application](../references/firebolt-type-reference-app/)
 - [OpenSpec Format Documentation](../openspec/specs/_meta/spec-format.md)
@@ -435,4 +436,4 @@ For issues or questions:
 
 ---
 
-**Note:** This guide focuses on the transition from traditional Firebolt JavaScript SDK to Firebolt Web. For new projects, start directly with the Firebolt Web approach using `@firebolt-js/types` and the FireboltServiceManager global pattern.
+**Note:** This guide focuses on the transition from traditional Firebolt JavaScript SDK to Firebolt Web. For new projects, start directly with the Firebolt Web approach using `@rdkcentral/firebolt-js-types` and the FireboltServiceManager global pattern.
