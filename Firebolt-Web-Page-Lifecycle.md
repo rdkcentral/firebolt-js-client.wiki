@@ -1,9 +1,3 @@
----
-title: Page Lifecycle and Resource Management
-description: Guidance for writing web applications that respond to page lifecycle transitions and manage resources while inactive.
-outline: deep
----
-
 # Page Lifecycle and Resource Management
 
 Web applications must not assume that a page will remain continuously active after it has loaded.
