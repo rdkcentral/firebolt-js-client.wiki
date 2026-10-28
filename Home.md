@@ -7,3 +7,5 @@
 # Developer Notes
 
 [Firebolt Web Migration Guide](Firebolt-Web-Migration-Guide)
+
+[Extending Firebolt Interfaces](Extending-Firebolt-web-Interfaces)
